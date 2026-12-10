@@ -7,6 +7,7 @@
 - **Akar masalah** — panel dropdown mobile berlatar putih, tetapi aturan desktop `.fc-header--transparent .fc-nav__list a { color: #fff }` (spesifisitas lebih tinggi) mengalahkan aturan mobile, sehingga saat halaman mentok di atas (Hero) item menu non-aktif jadi teks putih di atas putih dan tidak terbaca.
 - **Perbaikan (hanya CSS, di media query ≤900px)** — item non-aktif di menu mobile kini dipaksa memakai warna teks gelap (`var(--fc-text)`) baik di atas maupun setelah di-scroll; item aktif selalu memakai blok background biru solid + teks putih di semua posisi scroll (menimpa aturan blok putih + teks biru yang sebelumnya berlaku saat header transparan). Bar atas (logo putih di atas hero, ikon close "X") dan tombol biru "Hubungi Kami" di bawah menu mobile tidak disentuh.
 - **README (tanpa perubahan kode)** — bagian "Penggunaan AI" kini juga menjelaskan peran Gemini: user menscreenshot bagian yang salah / mau diperbaiki, Gemini menyusun prompt perbaikan yang detail dari screenshot itu, lalu prompt tersebut dikirim ke Muse untuk diimplementasikan.
+- **README (tanpa perubahan kode)** — bagian "Sumber Aset" baru: foto pekerja/engineer (hero, thumbnail kartu, foto pendaftaran) diambil dari Unsplash dengan kata kunci pencarian yang diriset dengan bantuan Gemini.
 
 ### v1.1.15 — 2026-12-11 (data pendaftaran kini terlihat di wp-admin + gagal simpan tidak lagi sukses palsu)
 
@@ -250,9 +251,15 @@ Sesuai syarat tes, berikut penjelasan jujur tentang penggunaan AI dalam pengerja
 - **Menyediakan aset foto dan logo asli** — foto hero beranda, foto thumbnail kartu, logo ISO 9001:2015, ISO 45001:2018, dan logo ALPK3 Indonesia saya yang menyediakan dari file desain, lalu AI yang memasangnya ke tema.
 - **Review desain** — saya membandingkan tiap hasil revisi dengan desain 1.1, 1.2, dan 1.3, dan mengonfirmasi desain 1.1 sudah mendekati hasil yang diminta sebelum melanjutkan ke halaman lain.
 
+## Sumber Aset
+
+- **Foto pekerja/engineer (hero beranda, thumbnail kartu, foto pendaftaran)** — diambil dari Unsplash (lisensi Unsplash: gratis dipakai tanpa perlu izin, atribusi dianjurkan) dengan kata kunci pencarian: "engineer hard hat safety vest portrait vertical", "construction safety officer portrait", "industrial engineer tablet safety helmet", "asian engineer safety vest portrait". Kata kunci pencarian tersebut diriset dengan bantuan Gemini.
+- **Logo & badge** — logo FRESH Consultant di-crop dari file desain; badge ALPK3 Indonesia, ISO 9001:2015 dari google, dan ISO 45001:2018 dari saya remake dari ISO 9001:2015 mengubah angkanya di Gemini menjadi 45001:2018.
+- **Gambar placeholder** — `hero-detail.jpg` dan `worker.jpg` dibuat prosedural (gradasi + bentuk), bukan foto asli.
+
 ## Catatan & keterbatasan
 
-- **Foto**: foto hero beranda dan thumbnail kartu adalah foto asli kiriman user (aset desain). Foto halaman detail (`hero-detail.jpg`) dan halaman pendaftaran (`worker.jpg`) masih placeholder prosedural, bukan foto pekerja dari file desain. Ganti dengan foto asli perusahaan lewat **Media Library** / featured image tiap pelatihan.
+- **Foto**: foto hero beranda dan thumbnail kartu adalah foto asli bikinan AI(MUSE) (aset desain). Foto halaman detail (`hero-detail.jpg`) dan halaman pendaftaran (`worker.jpg`) masih placeholder prosedural, bukan foto pekerja dari file desain. Ganti dengan foto asli perusahaan lewat **Media Library** / featured image tiap pelatihan.
 - **Teks desain**: ada satu typo di desain 1.3 ("Lengkapi date secara bertahap") — di tema ditulis "Lengkapi data secara bertahap".
 - **Halaman lain** (Tentang Kami, Artikel, Aktivitas, Kontak) belum dibuat karena tidak ada dalam desain — link nav menuju halaman tersebut akan 404 sampai halamannya dibuat di wp-admin.
 - **Email**: `wp_mail` memakai konfigurasi mail server WordPress; di hosting tanpa SMTP, pasang plugin SMTP agar email pendaftaran terkirim andal.
