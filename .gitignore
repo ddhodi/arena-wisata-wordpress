@@ -1,0 +1,16 @@
+# WordPress / theme artefacts
+.DS_Store
+Thumbs.db
+*.log
+
+# Dependencies (no build step is required for this theme)
+node_modules/
+package-lock.json
+
+# Local WordPress / uploads (never commit a live site)
+wp-content/uploads/
+*.sql
+
+# Editor
+.vscode/
+.idea/
